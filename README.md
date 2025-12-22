@@ -73,3 +73,24 @@ agents.jac: Contains the agent logic and LLM prompts.
 main.jac: The entry walker for the Jac backend.
 
 app.py: The Streamlit frontend (Jac Client).
+
+🛠️ Technical Challenges & Solutions
+1. Jaclang 0.9.3 Syntax Strictness
+Challenge: The 0.9.3 compiler introduced strict requirements for archetype bodies and line terminations, leading to "Archetype has no body" and "Missing SEMI" errors.
+
+Solution: Refactored model.jac to ensure every node and edge had an explicit body {} and utilized semicolons ; within node properties to satisfy the parser's requirement for variable termination.
+
+2. Multi-Agent Data Synchronization
+Challenge: Passing user input directly through the Jac CLI often resulted in "unrecognized arguments" or "Missing COLON" errors when special characters were present in user moods.
+
+Solution: Implemented a "File Bridge" architecture where the Streamlit client writes user input to a temporary input.txt, which the Jac walker then reads, ensuring reliable data transfer.
+
+3. OSP Graph Persistence
+Challenge: Ensuring that the Analyst and Therapist agents didn't just return text but actually modified the Object Space.
+
+Solution: Used the ++> operator within the journal_logger walker to ensure every session created a permanent trail of linked nodes (entry -> emotion -> advice), fulfilling the requirement for non-trivial graph usage.
+
+4. Repository Overwrite & Cleanup
+Challenge: The repository was initially cluttered with over 10,000 files from the virtual environment and local caches, making it impossible to push a clean project.
+
+Solution: Implemented a strict .gitignore to exclude venv/ and .jac_cache/ and performed a forced Git re-initialization to overwrite the repository with a clean, professional file structure.
