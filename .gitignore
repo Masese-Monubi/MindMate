@@ -1,0 +1,7 @@
+venv/
+node_modules/
+.jac_cache/
+__pycache__/
+*.pyc
+input.txt
+.env
